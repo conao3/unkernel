@@ -25,3 +25,4 @@ export { nodePlatform } from "./platform.ts";
 export { cliSound, cliSoundIn } from "./sound.ts";
 export { cliCamera } from "./camera.ts";
 export { serveWasiPrograms } from "./wasi.ts";
+export { serveNodePrograms } from "./node-exec.ts";
