@@ -84,6 +84,9 @@ run() {
 	fi
 	exec "$link" "$@"
 }
+if [ "$tool" = node ] && [ -x /usr/lib/kw/kwnode ] && [ -z "${KWNODE_DISABLE:-}" ]; then
+	exec /usr/lib/kw/kwnode "$@"
+fi
 installed && run "$@"
 
 set -o pipefail
