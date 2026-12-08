@@ -14,6 +14,7 @@ import { createModuleLoader } from "./node-compat/loader.ts";
 import { createPathModule } from "./node-compat/path.ts";
 import { GuestRpc } from "./node-compat/rpc.ts";
 import { createStreamModule } from "./node-compat/stream.ts";
+import { createZlibModule } from "./node-compat/zlib.ts";
 
 interface ParsedCli {
 	evalCode?: string;
@@ -232,6 +233,7 @@ async function runGuestNode(info: NodeStartInfo, sab: SharedArrayBuffer, port: N
 		events: createEventsModule(),
 		stream: createStreamModule(),
 		"stream/promises": (createStreamModule() as { promises: unknown }).promises,
+		zlib: createZlibModule(),
 		console: consoleObj,
 	};
 
